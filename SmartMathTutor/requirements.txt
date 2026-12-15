@@ -1,0 +1,10 @@
+# Versions below are the ones the project was developed and tested with.
+streamlit==1.68.0
+owlready2==0.51
+pandas==3.0.6
+plotly==7.2.0
+pytest==9.2.0
+# Needed only to regenerate report figures / screenshots (scripts/ folder):
+matplotlib==3.11.2
+graphviz==0.21
+playwright==1.63.0

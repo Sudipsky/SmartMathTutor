@@ -1,0 +1,1240 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/smartmath/smartmath_ontology.owl"
+         xmlns="http://www.semanticweb.org/smartmath/smartmath_ontology.owl#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/smartmath/smartmath_ontology.owl">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SmartMath Tutor ontology: one-variable linear equations, misconceptions, hints, explanations and learner progress. Authored with Owlready2; Protégé-compatible OWL 2 (RDF/XML).</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasTopic">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <rdf:Description rdf:about="#LearningResource"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#MathematicsTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsQuestion">
+  <rdfs:domain rdf:resource="#Assessment"/>
+  <rdfs:range rdf:resource="#Question"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#testsConcept">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#MathematicalConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#coversConcept">
+  <rdfs:domain rdf:resource="#MathematicsTopic"/>
+  <rdfs:range rdf:resource="#MathematicalConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#identifiesError">
+  <rdfs:domain rdf:resource="#Assessment"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendsHint">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Misconception"/>
+        <rdf:Description rdf:about="#MathematicsTopic"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExplanation">
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Misconception"/>
+        <rdf:Description rdf:about="#MathematicsTopic"/>
+        <rdf:Description rdf:about="#Question"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="#Explanation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasProgress">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#LearningProgress"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#progressForTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="#MathematicsTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresPractice">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#MathematicalConcept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#addressesMisconception">
+  <rdfs:domain rdf:resource="#LearningResource"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <owl:inverseOf rdf:resource="#isAddressedBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isAddressedBy">
+  <owl:inverseOf rdf:resource="#addressesMisconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#involvesOperation">
+  <rdfs:domain rdf:resource="#LinearEquation"/>
+  <rdfs:range rdf:resource="#MathematicalOperation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasInverseOperation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#MathematicalOperation"/>
+  <rdfs:range rdf:resource="#MathematicalOperation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <rdfs:domain rdf:resource="#MathematicsTopic"/>
+  <rdfs:range rdf:resource="#MathematicsTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#commonMisconception">
+  <rdfs:domain rdf:resource="#MathematicsTopic"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#questionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <rdf:Description rdf:about="#MathematicsTopic"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#explanationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Explanation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#masteryScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#attemptCount">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#accuracyPercentage">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningProgress"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#equationPattern">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#QuestionTemplate"/>
+        <rdf:Description rdf:about="#MathematicsTopic"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ruleDescription">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sequenceOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MathematicsTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#learnerAlias">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasProgress"/>
+      <owl:allValuesFrom rdf:resource="#LearningProgress"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#MathematicsTopic">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LinearEquation">
+  <rdfs:subClassOf rdf:resource="#MathematicsTopic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#commonMisconception"/>
+      <owl:someValuesFrom rdf:resource="#Misconception"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#OneStepEquation">
+  <rdfs:subClassOf rdf:resource="#LinearEquation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#involvesOperation"/>
+      <owl:onClass rdf:resource="#MathematicalOperation"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#TwoStepEquation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TwoStepEquation">
+  <rdfs:subClassOf rdf:resource="#LinearEquation"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#involvesOperation"/>
+      <owl:onClass rdf:resource="#MathematicalOperation"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#MathematicalConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MathematicalOperation">
+  <rdfs:subClassOf rdf:resource="#MathematicalConcept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Addition">
+  <rdfs:subClassOf rdf:resource="#MathematicalOperation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Subtraction">
+  <rdfs:subClassOf rdf:resource="#MathematicalOperation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Multiplication">
+  <rdfs:subClassOf rdf:resource="#MathematicalOperation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Division">
+  <rdfs:subClassOf rdf:resource="#MathematicalOperation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Question">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasTopic"/>
+      <owl:someValuesFrom rdf:resource="#MathematicsTopic"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#testsConcept"/>
+      <owl:someValuesFrom rdf:resource="#MathematicalConcept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#QuestionTemplate">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Explanation">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hintLevel"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkedExample">
+  <rdfs:subClassOf rdf:resource="#LearningResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#recommendsHint"/>
+      <owl:someValuesFrom rdf:resource="#Hint"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasExplanation"/>
+      <owl:someValuesFrom rdf:resource="#Explanation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresPractice"/>
+      <owl:someValuesFrom rdf:resource="#MathematicalConcept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#SignError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#InverseOperationError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ArithmeticError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OperationOrderError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IncompleteSolutionError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Assessment">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningProgress">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#progressForTopic"/>
+      <owl:onClass rdf:resource="#MathematicsTopic"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#MasteredProgress">
+  <rdfs:subClassOf rdf:resource="#LearningProgress"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#LearningProgress"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#masteryScore"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <owl:disjointWith rdf:resource="#StrugglingProgress"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StrugglingProgress">
+  <rdfs:subClassOf rdf:resource="#LearningProgress"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#LearningProgress"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#masteryScore"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</xsd:maxExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RemediationQuestion">
+  <rdfs:subClassOf rdf:resource="#Question"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Question"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#testsConcept"/>
+          <owl:someValuesFrom rdf:resource="#MathematicalConcept"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTopic"/>
+          <owl:someValuesFrom rdf:resource="#OneStepEquation"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#AdditionOperation">
+  <rdf:type rdf:resource="#Addition"/>
+  <hasInverseOperation rdf:resource="#SubtractionOperation"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">addition</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SubtractionOperation">
+  <rdf:type rdf:resource="#Subtraction"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">subtraction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MultiplicationOperation">
+  <rdf:type rdf:resource="#Multiplication"/>
+  <hasInverseOperation rdf:resource="#DivisionOperation"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">multiplication</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DivisionOperation">
+  <rdf:type rdf:resource="#Division"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">division</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InverseOperations">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inverse operations</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NegativeNumbers">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Negative numbers</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EquationBalancing">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Balancing an equation</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OrderOfSolvingSteps">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Order of solving steps</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ArithmeticFluency">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arithmetic fluency</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VariableIsolation">
+  <rdf:type rdf:resource="#MathematicalConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isolating the variable</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NegativeSignFlip">
+  <rdf:type rdf:resource="#SignError"/>
+  <hasExplanation rdf:resource="#Explanation_NegativeSignFlip"/>
+  <requiresPractice rdf:resource="#NegativeNumbers"/>
+  <requiresPractice rdf:resource="#EquationBalancing"/>
+  <recommendsHint rdf:resource="#Hint_NegativeSignFlip_3"/>
+  <recommendsHint rdf:resource="#Hint_NegativeSignFlip_2"/>
+  <recommendsHint rdf:resource="#Hint_NegativeSignFlip_1"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sign error</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The answer has the correct size but the wrong sign (+/-).</rdfs:comment>
+  <ruleDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student answer equals the negative of the correct solution, or the constant was moved across the equals sign without changing its sign.</ruleDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_NegativeSignFlip">
+  <rdf:type rdf:resource="#Explanation"/>
+  <addressesMisconception rdf:resource="#NegativeSignFlip"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation: Sign error</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A sign error happens when the size of a number is right but its sign is wrong. When a term moves to the other side of the equation it is really being removed by the inverse operation, so +3 becomes -3 on the other side. Check signs at every step and substitute your answer back to verify it.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_NegativeSignFlip_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#NegativeSignFlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look carefully at the sign of your answer. Is the solution positive or negative?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_NegativeSignFlip_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#NegativeSignFlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When you subtract or add the constant on both sides, keep track of negatives: subtracting a negative is the same as adding.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_NegativeSignFlip_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#NegativeSignFlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Substitute your answer into the original equation. If the two sides differ only by sign, flip the sign of your answer.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WrongInverseOperation">
+  <rdf:type rdf:resource="#InverseOperationError"/>
+  <hasExplanation rdf:resource="#Explanation_WrongInverseOperation"/>
+  <requiresPractice rdf:resource="#InverseOperations"/>
+  <requiresPractice rdf:resource="#EquationBalancing"/>
+  <recommendsHint rdf:resource="#Hint_WrongInverseOperation_1"/>
+  <recommendsHint rdf:resource="#Hint_WrongInverseOperation_3"/>
+  <recommendsHint rdf:resource="#Hint_WrongInverseOperation_2"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inverse operation error</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The same operation was applied instead of its inverse.</rdfs:comment>
+  <ruleDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student answer equals the result of applying the operation shown in the equation (e.g. adding when the equation adds) rather than its inverse.</ruleDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_WrongInverseOperation">
+  <rdf:type rdf:resource="#Explanation"/>
+  <addressesMisconception rdf:resource="#WrongInverseOperation"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation: Inverse operation error</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To undo an operation you must apply its inverse to both sides: addition is undone by subtraction and multiplication is undone by division. Applying the same operation again moves the variable further away from being isolated.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_WrongInverseOperation_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#WrongInverseOperation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What operation is being done to x? What undoes it?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_WrongInverseOperation_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#WrongInverseOperation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Addition is undone by subtraction; multiplication is undone by division. Apply the inverse to BOTH sides.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_WrongInverseOperation_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#WrongInverseOperation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Write the inverse operation explicitly, e.g. 'subtract 4 from both sides', then simplify each side.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ReversedSolvingOrder">
+  <rdf:type rdf:resource="#OperationOrderError"/>
+  <hasExplanation rdf:resource="#Explanation_ReversedSolvingOrder"/>
+  <requiresPractice rdf:resource="#VariableIsolation"/>
+  <requiresPractice rdf:resource="#OrderOfSolvingSteps"/>
+  <recommendsHint rdf:resource="#Hint_ReversedSolvingOrder_1"/>
+  <recommendsHint rdf:resource="#Hint_ReversedSolvingOrder_3"/>
+  <recommendsHint rdf:resource="#Hint_ReversedSolvingOrder_2"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Operation order error</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In a two-step equation the coefficient was divided out before the constant was removed.</rdfs:comment>
+  <ruleDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student answer equals c/a - b (or the equivalent) for ax + b = c, i.e. the division was applied only to one term before removing the constant.</ruleDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_ReversedSolvingOrder">
+  <rdf:type rdf:resource="#Explanation"/>
+  <addressesMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation: Operation order error</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solve two-step equations by undoing operations in reverse order: first remove the constant term by adding or subtracting, then remove the coefficient by dividing or multiplying. Dividing first is only valid if every term is divided.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_ReversedSolvingOrder_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which operation is 'closest' to x, and which is furthest away?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_ReversedSolvingOrder_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undo the addition/subtraction first, then undo the multiplication/division.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_ReversedSolvingOrder_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">For ax + b = c: subtract b from both sides to get ax = c - b, then divide by a.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IncompleteIsolation">
+  <rdf:type rdf:resource="#IncompleteSolutionError"/>
+  <hasExplanation rdf:resource="#Explanation_IncompleteIsolation"/>
+  <requiresPractice rdf:resource="#VariableIsolation"/>
+  <requiresPractice rdf:resource="#OrderOfSolvingSteps"/>
+  <recommendsHint rdf:resource="#Hint_IncompleteIsolation_2"/>
+  <recommendsHint rdf:resource="#Hint_IncompleteIsolation_3"/>
+  <recommendsHint rdf:resource="#Hint_IncompleteIsolation_1"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Incomplete solution</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only the first step was carried out; x is not yet isolated.</rdfs:comment>
+  <ruleDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student answer equals the intermediate value after the first inverse operation (e.g. c - b for ax + b = c).</ruleDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_IncompleteIsolation">
+  <rdf:type rdf:resource="#Explanation"/>
+  <addressesMisconception rdf:resource="#IncompleteIsolation"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation: Incomplete solution</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The answer is an intermediate result. After the first step the equation still contains a coefficient attached to x. Keep applying inverse operations until x stands alone on one side.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_IncompleteIsolation_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#IncompleteIsolation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is x completely on its own yet?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_IncompleteIsolation_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#IncompleteIsolation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You have finished step one. What is still attached to x?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_IncompleteIsolation_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#IncompleteIsolation"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divide (or multiply) both sides by the coefficient to finish isolating x.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CalculationSlip">
+  <rdf:type rdf:resource="#ArithmeticError"/>
+  <hasExplanation rdf:resource="#Explanation_CalculationSlip"/>
+  <requiresPractice rdf:resource="#ArithmeticFluency"/>
+  <recommendsHint rdf:resource="#Hint_CalculationSlip_3"/>
+  <recommendsHint rdf:resource="#Hint_CalculationSlip_1"/>
+  <recommendsHint rdf:resource="#Hint_CalculationSlip_2"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arithmetic error</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The method looks right but a calculation slip produced a nearby wrong value.</rdfs:comment>
+  <ruleDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student answer is within 2 of the correct solution and matches no conceptual misconception pattern.</ruleDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_CalculationSlip">
+  <rdf:type rdf:resource="#Explanation"/>
+  <addressesMisconception rdf:resource="#CalculationSlip"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation: Arithmetic error</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your method may be correct, but a calculation went wrong. Recheck each addition, subtraction, multiplication or division separately.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_CalculationSlip_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#CalculationSlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your answer is close. Recheck your arithmetic one step at a time.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_CalculationSlip_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#CalculationSlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Write out each intermediate value and recompute it.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_CalculationSlip_3">
+  <rdf:type rdf:resource="#Hint"/>
+  <addressesMisconception rdf:resource="#CalculationSlip"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Substitute your answer back into the equation to locate the slip.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OneStepAddition">
+  <rdf:type rdf:resource="#OneStepEquation"/>
+  <involvesOperation rdf:resource="#AdditionOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#EquationBalancing"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <hasExplanation rdf:resource="#Explanation_OneStepAddition"/>
+  <recommendsHint rdf:resource="#Hint_OneStepAddition_2"/>
+  <recommendsHint rdf:resource="#Hint_OneStepAddition_1"/>
+  <isPrerequisiteOf rdf:resource="#OneStepSubtraction"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One-step: addition</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + b = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_OneStepAddition">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#OneStepAddition"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: One-step: addition</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In x + b = c, b is added to x. Undo it by subtracting b from both sides so the equation stays balanced: x = c - b.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepAddition_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepAddition"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What number is added to x?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepAddition_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepAddition"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subtract that number from both sides.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_OneStepAddition">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#OneStepAddition"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <testsConcept rdf:resource="#EquationBalancing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template x + b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + b = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OneStepSubtraction">
+  <rdf:type rdf:resource="#OneStepEquation"/>
+  <involvesOperation rdf:resource="#SubtractionOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#EquationBalancing"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <hasExplanation rdf:resource="#Explanation_OneStepSubtraction"/>
+  <recommendsHint rdf:resource="#Hint_OneStepSubtraction_2"/>
+  <recommendsHint rdf:resource="#Hint_OneStepSubtraction_1"/>
+  <isPrerequisiteOf rdf:resource="#OneStepMultiplication"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One-step: subtraction</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x - b = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_OneStepSubtraction">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#OneStepSubtraction"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: One-step: subtraction</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In x - b = c, b is subtracted from x. Undo it by adding b to both sides: x = c + b.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepSubtraction_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepSubtraction"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What number is subtracted from x?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepSubtraction_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepSubtraction"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add that number to both sides.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_OneStepSubtraction">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#OneStepSubtraction"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <testsConcept rdf:resource="#EquationBalancing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template x - b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x - b = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OneStepMultiplication">
+  <rdf:type rdf:resource="#OneStepEquation"/>
+  <involvesOperation rdf:resource="#MultiplicationOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#EquationBalancing"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <hasExplanation rdf:resource="#Explanation_OneStepMultiplication"/>
+  <recommendsHint rdf:resource="#Hint_OneStepMultiplication_1"/>
+  <recommendsHint rdf:resource="#Hint_OneStepMultiplication_2"/>
+  <isPrerequisiteOf rdf:resource="#OneStepDivision"/>
+  <isPrerequisiteOf rdf:resource="#TwoStepMultiplyAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One-step: multiplication</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_OneStepMultiplication">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#OneStepMultiplication"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: One-step: multiplication</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In ax = c, x is multiplied by a. Undo it by dividing both sides by a: x = c / a.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepMultiplication_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepMultiplication"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is x multiplied by?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepMultiplication_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepMultiplication"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Divide both sides by the coefficient of x.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_OneStepMultiplication">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#OneStepMultiplication"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <testsConcept rdf:resource="#EquationBalancing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template ax = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OneStepDivision">
+  <rdf:type rdf:resource="#OneStepEquation"/>
+  <involvesOperation rdf:resource="#DivisionOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#EquationBalancing"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <hasExplanation rdf:resource="#Explanation_OneStepDivision"/>
+  <recommendsHint rdf:resource="#Hint_OneStepDivision_1"/>
+  <recommendsHint rdf:resource="#Hint_OneStepDivision_2"/>
+  <isPrerequisiteOf rdf:resource="#TwoStepMultiplyAdd"/>
+  <isPrerequisiteOf rdf:resource="#TwoStepDivideAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One-step: division</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / a = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_OneStepDivision">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#OneStepDivision"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: One-step: division</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In x / a = c, x is divided by a. Undo it by multiplying both sides by a: x = a * c.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepDivision_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepDivision"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is x divided by?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_OneStepDivision_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#OneStepDivision"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply both sides by that number.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_OneStepDivision">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#OneStepDivision"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <testsConcept rdf:resource="#EquationBalancing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template x / a = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / a = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TwoStepMultiplyAdd">
+  <rdf:type rdf:resource="#TwoStepEquation"/>
+  <involvesOperation rdf:resource="#AdditionOperation"/>
+  <involvesOperation rdf:resource="#MultiplicationOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#VariableIsolation"/>
+  <coversConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#IncompleteIsolation"/>
+  <commonMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hasExplanation rdf:resource="#Explanation_TwoStepMultiplyAdd"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepMultiplyAdd_2"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepMultiplyAdd_1"/>
+  <isPrerequisiteOf rdf:resource="#TwoStepMultiplySubtract"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Two-step: ax + b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax + b = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_TwoStepMultiplyAdd">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: Two-step: ax + b = c</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In ax + b = c, x is first multiplied by a and then b is added. Undo in reverse order: subtract b from both sides, then divide both sides by a.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepMultiplyAdd_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remove the constant term first.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepMultiplyAdd_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Then divide by the coefficient.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_TwoStepMultiplyAdd">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template ax + b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax + b = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TwoStepMultiplySubtract">
+  <rdf:type rdf:resource="#TwoStepEquation"/>
+  <involvesOperation rdf:resource="#MultiplicationOperation"/>
+  <involvesOperation rdf:resource="#SubtractionOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#VariableIsolation"/>
+  <coversConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#IncompleteIsolation"/>
+  <commonMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hasExplanation rdf:resource="#Explanation_TwoStepMultiplySubtract"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepMultiplySubtract_2"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepMultiplySubtract_1"/>
+  <isPrerequisiteOf rdf:resource="#TwoStepDivideAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Two-step: ax - b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax - b = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_TwoStepMultiplySubtract">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#TwoStepMultiplySubtract"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: Two-step: ax - b = c</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In ax - b = c, undo the subtraction first by adding b to both sides, then divide both sides by a.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepMultiplySubtract_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepMultiplySubtract"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add the constant to both sides first.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepMultiplySubtract_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepMultiplySubtract"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Then divide by the coefficient.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_TwoStepMultiplySubtract">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#TwoStepMultiplySubtract"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template ax - b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ax - b = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TwoStepDivideAdd">
+  <rdf:type rdf:resource="#TwoStepEquation"/>
+  <involvesOperation rdf:resource="#AdditionOperation"/>
+  <involvesOperation rdf:resource="#DivisionOperation"/>
+  <coversConcept rdf:resource="#NegativeNumbers"/>
+  <coversConcept rdf:resource="#InverseOperations"/>
+  <coversConcept rdf:resource="#VariableIsolation"/>
+  <coversConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <commonMisconception rdf:resource="#WrongInverseOperation"/>
+  <commonMisconception rdf:resource="#CalculationSlip"/>
+  <commonMisconception rdf:resource="#NegativeSignFlip"/>
+  <commonMisconception rdf:resource="#IncompleteIsolation"/>
+  <commonMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <hasExplanation rdf:resource="#Explanation_TwoStepDivideAdd"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepDivideAdd_2"/>
+  <recommendsHint rdf:resource="#Hint_TwoStepDivideAdd_1"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Two-step: x/a + b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / a + b = c</equationPattern>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</sequenceOrder>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Explanation_TwoStepDivideAdd">
+  <rdf:type rdf:resource="#Explanation"/>
+  <hasTopic rdf:resource="#TwoStepDivideAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concept explanation: Two-step: x/a + b = c</rdfs:label>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In x/a + b = c, subtract b from both sides first, then multiply both sides by a.</explanationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepDivideAdd_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepDivideAdd"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remove the constant term first.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hint_TwoStepDivideAdd_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hasTopic rdf:resource="#TwoStepDivideAdd"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Then multiply by the divisor.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Template_TwoStepDivideAdd">
+  <rdf:type rdf:resource="#QuestionTemplate"/>
+  <hasTopic rdf:resource="#TwoStepDivideAdd"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Template x / a + b = c</rdfs:label>
+  <equationPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / a + b = c</equationPattern>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DiagnosticAssessment">
+  <rdf:type rdf:resource="#Assessment"/>
+  <containsQuestion rdf:resource="#Q01"/>
+  <containsQuestion rdf:resource="#Q02"/>
+  <containsQuestion rdf:resource="#Q03"/>
+  <containsQuestion rdf:resource="#Q04"/>
+  <containsQuestion rdf:resource="#Q05"/>
+  <containsQuestion rdf:resource="#Q06"/>
+  <containsQuestion rdf:resource="#Q07"/>
+  <containsQuestion rdf:resource="#Q08"/>
+  <identifiesError rdf:resource="#WrongInverseOperation"/>
+  <identifiesError rdf:resource="#CalculationSlip"/>
+  <identifiesError rdf:resource="#NegativeSignFlip"/>
+  <identifiesError rdf:resource="#IncompleteIsolation"/>
+  <identifiesError rdf:resource="#ReversedSolvingOrder"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diagnostic assessment</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q01">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#OneStepAddition"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 7 = 12</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q02">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#OneStepSubtraction"/>
+  <testsConcept rdf:resource="#NegativeNumbers"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x - 4 = -9</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-5.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q03">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#OneStepMultiplication"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6x = 42</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q04">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#OneStepDivision"/>
+  <testsConcept rdf:resource="#NegativeNumbers"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / 3 = -4</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-12.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q05">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x + 5 = 20</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q06">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#TwoStepMultiplySubtract"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <testsConcept rdf:resource="#InverseOperations"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x - 7 = 9</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q07">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#TwoStepDivideAdd"/>
+  <testsConcept rdf:resource="#NegativeNumbers"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x / 2 + 3 = -1</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-8.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Q08">
+  <rdf:type rdf:resource="#Question"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <testsConcept rdf:resource="#NegativeNumbers"/>
+  <testsConcept rdf:resource="#OrderOfSolvingSteps"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-5x + 2 = 17</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-3.0</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WorkedExample_TwoStep">
+  <rdf:type rdf:resource="#WorkedExample"/>
+  <hasTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <addressesMisconception rdf:resource="#ReversedSolvingOrder"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Worked example: 3x + 5 = 20</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DemoLearner">
+  <rdf:type rdf:resource="#Learner"/>
+  <hasProgress rdf:resource="#Progress_Demo_OneStepAddition"/>
+  <hasProgress rdf:resource="#Progress_Demo_OneStepMultiplication"/>
+  <hasProgress rdf:resource="#Progress_Demo_TwoStepMultiplyAdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pseudonymous demonstration learner</rdfs:label>
+  <learnerAlias rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner-001</learnerAlias>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Progress_Demo_OneStepAddition">
+  <rdf:type rdf:resource="#LearningProgress"/>
+  <progressForTopic rdf:resource="#OneStepAddition"/>
+  <masteryScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.93</masteryScore>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</attemptCount>
+  <accuracyPercentage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">91.7</accuracyPercentage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Progress_Demo_OneStepMultiplication">
+  <rdf:type rdf:resource="#LearningProgress"/>
+  <progressForTopic rdf:resource="#OneStepMultiplication"/>
+  <masteryScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.62</masteryScore>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</attemptCount>
+  <accuracyPercentage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">66.7</accuracyPercentage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Progress_Demo_TwoStepMultiplyAdd">
+  <rdf:type rdf:resource="#LearningProgress"/>
+  <progressForTopic rdf:resource="#TwoStepMultiplyAdd"/>
+  <masteryScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.27</masteryScore>
+  <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</attemptCount>
+  <accuracyPercentage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.6</accuracyPercentage>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Explanation"/>
+    <rdf:Description rdf:about="#Hint"/>
+    <rdf:Description rdf:about="#WorkedExample"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Learner"/>
+    <rdf:Description rdf:about="#MathematicsTopic"/>
+    <rdf:Description rdf:about="#MathematicalConcept"/>
+    <rdf:Description rdf:about="#Question"/>
+    <rdf:Description rdf:about="#LearningResource"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#Assessment"/>
+    <rdf:Description rdf:about="#LearningProgress"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SignError"/>
+    <rdf:Description rdf:about="#InverseOperationError"/>
+    <rdf:Description rdf:about="#ArithmeticError"/>
+    <rdf:Description rdf:about="#OperationOrderError"/>
+    <rdf:Description rdf:about="#IncompleteSolutionError"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Addition"/>
+    <rdf:Description rdf:about="#Subtraction"/>
+    <rdf:Description rdf:about="#Multiplication"/>
+    <rdf:Description rdf:about="#Division"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
